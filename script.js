@@ -525,13 +525,13 @@ const WHATSAPP_NUMBER = "525523006607";
      7 · Orientador interactivo
      --------------------------------------------------------- */
   const OR = {
-    consulta: { n: 'Consulta médica general', d: 'Valoración, diagnóstico y seguimiento para ti y los tuyos. Tu punto de partida.', ic: 'i-consulta', v: 'agendar' },
-    pediatria: { n: 'Pediatría', d: 'Atención para que tus hijos crezcan sanos y tú duermas más tranquilo.', ic: 'i-pedia', v: 'agendar' },
-    gineco: { n: 'Ginecología', d: 'Consulta con trato cálido, privado y sin prisas.', ic: 'i-gine', v: 'agendar' },
+    consulta: { n: 'Consulta general', d: 'Valoración, diagnóstico y seguimiento para ti y los tuyos. Tu punto de partida.', ic: 'i-consulta', v: 'agendar' },
+    laboral: { n: 'Soluciones empresariales', d: 'Medicina laboral, paquetes empresariales y programas bajo las NOM para cuidar a tu equipo.', ic: 'i-empresa', href: '#empresas', cta: 'Conocer las soluciones empresariales' },
+    laboratorio: { n: 'Laboratorio', d: 'Estudios clínicos para detectar a tiempo y dar seguimiento.', ic: 'i-lab', v: 'agendar' },
+    ultrasonido: { n: 'Ultrasonido', d: 'Imagen clara para decidir con certeza y calma.', ic: 'i-eco', v: 'agendar' },
     odonto: { n: 'Odontología', d: 'Sonrisas sanas: revisión, limpieza y tratamientos.', ic: 'i-diente', v: 'agendar' },
-    estetica: { n: 'Medicina estética', d: 'Cuida tu piel y tu imagen con enfoque médico.', ic: 'i-estetica', v: 'agendar' },
+    estetica: { n: 'Medicina estética', d: 'Retiro de lunares, manchas en la piel y aplicación de ácido hialurónico.', ic: 'i-estetica', v: 'agendar' },
     heridas: { n: 'Clínica de heridas', d: 'Curaciones y seguimiento con técnica y cuidado.', ic: 'i-heridas', v: 'agendar' },
-    estudios: { n: 'Laboratorio y ultrasonidos', d: 'Estudios clínicos para detectar a tiempo e imagen clara para decidir con certeza y calma.', ic: 'i-lab', v: 'agendar' },
     farmacia: { n: 'Farmacia', d: 'Tus medicamentos a la mano al salir de consulta.', ic: 'i-farmacia', v: 'consultar' }
   };
   const orChips = $$('#orChips .opt');
@@ -550,7 +550,9 @@ const WHATSAPP_NUMBER = "525523006607";
       '<p class="orcard__small">Te recomendamos empezar por:</p>' +
       '<h3>' + s.n + '</h3>' +
       '<p>' + s.d + '</p>' +
-      '<a class="btn btn--red" href="#contacto" data-wa="Hola, quiero ' + s.v + ' ' + s.n + ' en Médica BCS.">Estoy listo, quiero ' + s.v + ' ' + s.n + '</a>';
+      (s.href
+        ? '<a class="btn btn--red" href="' + s.href + '">' + s.cta + '</a>'
+        : '<a class="btn btn--red" href="#contacto" data-wa="Hola, quiero ' + s.v + ' ' + s.n + ' en Médica BCS.">Estoy listo, quiero ' + s.v + ' ' + s.n + '</a>');
     wireWA(orRes);
     orRes.classList.remove('show');
     void orRes.offsetWidth;
@@ -639,6 +641,52 @@ const WHATSAPP_NUMBER = "525523006607";
       window.open(waUrl(text), '_blank', 'noopener');
     });
   }
+
+  /* ---------------------------------------------------------
+     9b · Soluciones empresariales: consultas y cotizaciones -> WhatsApp
+     --------------------------------------------------------- */
+  $$('.wa-form').forEach((f) => {
+    const kind = f.dataset.kind;
+    const val = (name) => (f.elements[name] ? f.elements[name].value.trim() : '');
+    const clearBad = (el) => {
+      const fld = el.closest('.field');
+      const er = fld && fld.querySelector('.field__err');
+      if (er) er.hidden = true;
+      if (fld) fld.classList.remove('is-bad');
+      el.removeAttribute('aria-invalid');
+    };
+    $$('[data-req]', f).forEach((el) => el.addEventListener('input', () => clearBad(el)));
+    f.addEventListener('submit', (e) => {
+      e.preventDefault();
+      let first = null;
+      $$('[data-req]', f).forEach((el) => {
+        if (el.value.trim().length >= 2) return;
+        const fld = el.closest('.field');
+        const er = fld && fld.querySelector('.field__err');
+        if (er) er.hidden = false;
+        if (fld) fld.classList.add('is-bad');
+        el.setAttribute('aria-invalid', 'true');
+        if (!first) first = el;
+      });
+      if (first) { first.focus(); return; }
+      if (!hasWA) return;
+      const nombre = val('nombre');
+      const empresa = val('empresa');
+      const msg = val('mensaje').replace(/[.\s]+$/, '');
+      const fin = (t) => (/[?!]$/.test(t) ? t : t + '.');
+      let text;
+      if (kind === 'cotizacion') {
+        const serv = val('servicio');
+        const colab = val('colaboradores');
+        text = 'Hola, soy ' + nombre + ' de la empresa ' + empresa + '. Quiero una cotización' + (serv ? ' de ' + serv : ' de soluciones empresariales') + (colab ? ' para ' + colab + ' colaboradores' : '') + '.';
+        if (msg) text += ' ' + fin(msg);
+      } else {
+        text = 'Hola, soy ' + nombre + (empresa ? ' de la empresa ' + empresa : '') + '. Tengo una consulta sobre las soluciones empresariales (medicina laboral): ' + fin(msg);
+      }
+      text += ' (Vi la página de Médica BCS)';
+      window.open(waUrl(text), '_blank', 'noopener');
+    });
+  });
 
   /* ---------------------------------------------------------
      10 · Menú móvil
