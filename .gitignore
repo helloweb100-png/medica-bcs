@@ -7,3 +7,6 @@ Thumbs.db
 .DS_Store
 *.log
 .cache/
+
+# Material original del cliente (conversación y fotos): no se publica
+cambios/

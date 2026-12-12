@@ -418,23 +418,6 @@ const WHATSAPP_NUMBER = "525523006607";
     }
   }
 
-  /* 5e · Tarjetas apiladas */
-  const stks = $$('.stk');
-  const stkIns = stks.map((s) => $('.stk__in', s));
-  function updStack() {
-    if (stks.length < 2) return;
-    const r0 = stks[0].getBoundingClientRect();
-    if (r0.top > vh() * 1.5 || r0.top < -vh() * 4) { /* lejos: aun así calculamos suave */ }
-    for (let i = 0; i < stks.length - 1; i++) {
-      const a = stks[i].getBoundingClientRect();
-      const b = stks[i + 1].getBoundingClientRect();
-      const full = a.height + 20;
-      const t = clamp((full - (b.top - a.top)) / (full - 24));
-      stkIns[i].style.transform = 'scale(' + (1 - 0.06 * t).toFixed(4) + ')';
-      stkIns[i].style.filter = t > 0.001 ? 'brightness(' + (1 - 0.04 * t).toFixed(4) + ')' : '';
-    }
-  }
-
   /* 5f · Contacto */
   const contact = $('#contacto');
   const contactHeart = $('#contactHeart');
@@ -482,7 +465,6 @@ const WHATSAPP_NUMBER = "525523006607";
     updExp();
     updPers();
     updRuta();
-    updStack();
     updContact();
     revealVisible();
   }
@@ -687,6 +669,150 @@ const WHATSAPP_NUMBER = "525523006607";
       window.open(waUrl(text), '_blank', 'noopener');
     });
   });
+
+  /* ---------------------------------------------------------
+     9c · Galería de fotos («Ver fotos»): ventana modal con 2 a 4 fotos
+     --------------------------------------------------------- */
+  const FD = 'assets/fotos/';
+  const foto = (n, a, c) => ({ f: FD + n + '.jpg', s: FD + n + '-s.jpg', a: a, c: c || '' });
+  const wa1 = (n) => 'Hola, quiero agendar ' + n + ' en Médica BCS.';
+  const GAL = {
+    consulta: { t: 'Consulta general', wa: wa1('Consulta general'), fotos: [
+      foto('doctor-retrato', 'Doctor de Médica BCS con bata blanca', 'Nuestro equipo médico'),
+      foto('doctor-consultorio', 'Doctor de Médica BCS en un consultorio', 'Nuestra confianza, tu bienestar'),
+      foto('stock-consulta-3', 'Personal de salud revisando la presión arterial de una paciente', 'Valoración y seguimiento')] },
+    farmacia: { t: 'Farmacia', cta: 'Consultar', wa: 'Hola, quiero información de Farmacia en Médica BCS.', fotos: [
+      foto('stock-farmacia-1', 'Farmacia con estantes de medicamentos y productos', 'Tus medicamentos a la mano'),
+      foto('stock-farmacia-2', 'Pastillero semanal con medicamentos', 'Tu tratamiento, bien organizado'),
+      foto('stock-farmacia-3', 'Blísteres de medicamentos', 'Medicamentos para tu tratamiento')] },
+    laboratorio: { t: 'Laboratorio', wa: wa1('Laboratorio'), fotos: [
+      foto('toma-muestra', 'Toma de muestra de sangre a un trabajador', 'Toma de muestras'),
+      foto('revision-feria', 'Médico revisando a un trabajador con casco, con tubos de muestra sobre la mesa', 'Estudios clínicos')] },
+    heridas: { t: 'Clínica de heridas', wa: wa1('Clínica de heridas'), fotos: [
+      foto('herida-1', 'Fotografía clínica de una herida en seguimiento'),
+      foto('herida-2', 'Fotografía clínica de una herida en seguimiento'),
+      foto('herida-3', 'Fotografía clínica de una herida en seguimiento')] },
+    laboral: { t: 'Medicina laboral', cta: 'Ver soluciones empresariales', href: '#empresas', fotos: [
+      foto('signos-vitales', 'Médica tomando signos vitales a un trabajador con chaleco reflectante', 'Valoración médica a trabajadores'),
+      foto('medica-casco', 'Integrante del equipo de Médica BCS con casco y credencial en una planta industrial', 'En tu centro de trabajo'),
+      foto('unidad-movil', 'Unidad móvil de Médica BCS con trabajadores esperando atención', 'Unidad móvil'),
+      foto('espirometria-2', 'Médico realizando una espirometría a una paciente dentro de la unidad móvil', 'Espirometría')] },
+    paquetes: { t: 'Paquetes empresariales', cta: 'Ver soluciones empresariales', href: '#empresas', fotos: [
+      foto('equipo-feria-salud', 'Equipo de Médica BCS en una feria de salud, frente a la lona de servicios', 'Nuestro equipo en una feria de salud'),
+      foto('carpa-ambulancia', 'Carpa y ambulancia de Médica BCS en una jornada de salud en una planta', 'Jornada de salud en planta'),
+      foto('vacunacion', 'Aplicación de una vacuna a un trabajador con casco durante una campaña de salud', 'Campañas de salud')] },
+    odonto: { t: 'Odontología', wa: wa1('Odontología'), fotos: [
+      foto('stock-odonto-1', 'Consultorio dental', 'Consultorio dental'),
+      foto('stock-odonto-2', 'Revisión dental a una paciente', 'Revisión y limpieza'),
+      foto('stock-odonto-3', 'Consultorio dental con sillón', 'Tratamientos')] },
+    estetica: { t: 'Medicina estética', wa: wa1('Medicina estética'), fotos: [
+      foto('stock-estetica-1', 'Tratamiento facial en cabina', 'Cuidado de la piel'),
+      foto('stock-estetica-2', 'Tratamiento facial con mascarilla', 'Tratamientos con enfoque médico'),
+      foto('stock-estetica-3', 'Productos para el cuidado de la piel', 'Cuida tu piel y tu imagen')] },
+    ultrasonido: { t: 'Ultrasonido', wa: wa1('Ultrasonido'), fotos: [
+      foto('stock-ultrasonido-1', 'Médicos revisando una imagen de estudio en un monitor', 'Imagen clara para decidir'),
+      foto('stock-consulta-2', 'Médica conversando con una paciente sobre sus resultados', 'Resultados explicados con claridad')] },
+    'e-lab': { t: 'Laboratorio clínico para empresas', cta: 'Pedir cotización', href: '#emp-cotizaciones', fotos: [
+      foto('toma-muestra', 'Toma de muestra de sangre a un trabajador durante una feria de salud', 'Toma de muestras'),
+      foto('revision-feria', 'Médico revisando a un trabajador con casco, con tubos de muestra sobre la mesa', 'Revisión médica'),
+      foto('signos-vitales', 'Médica tomando signos vitales a un trabajador con chaleco reflectante', 'Signos vitales')] },
+    'e-gabinete': { t: 'Estudios de gabinete', cta: 'Pedir cotización', href: '#emp-cotizaciones', fotos: [
+      foto('rayos-x-interior', 'Interior de la unidad móvil de rayos X con equipo de radiografía', 'Radiografías'),
+      foto('rayos-x-exterior', 'Unidad móvil de rayos X de Médica BCS', 'Unidad móvil de rayos X'),
+      foto('espirometria-1', 'Espirometría a un trabajador dentro de la unidad móvil', 'Espirometrías')] },
+    'e-ferias': { t: 'Ferias de salud y campañas de salud', cta: 'Pedir cotización', href: '#emp-cotizaciones', fotos: [
+      foto('carpa-planta', 'Carpa de Médica BCS con banderas y ambulancia en una planta industrial', 'Feria de salud en planta'),
+      foto('vacunacion', 'Aplicación de una vacuna a un trabajador con casco durante una campaña de salud', 'Campaña de salud'),
+      foto('equipo-feria-salud', 'Equipo de Médica BCS en una feria de salud, frente a la lona de servicios', 'Nuestro equipo')] }
+  };
+
+  const gal = $('#gal');
+  if (gal) {
+    const gImg = $('#galImg'), gCap = $('#galCap'), gThumbs = $('#galThumbs'), gCount = $('#galCount');
+    const gCta = $('#galCta'), gTitle = $('#gal-t'), gPrev = $('#galPrev'), gNext = $('#galNext');
+    let cur = null, idx = 0, opener = null;
+
+    function galShow(i) {
+      const fs = cur.fotos;
+      idx = (i + fs.length) % fs.length;
+      const p = fs[idx];
+      gImg.src = p.f;
+      gImg.alt = p.a;
+      gCap.textContent = p.c;
+      gCap.hidden = !p.c;
+      gCount.textContent = (idx + 1) + ' / ' + fs.length;
+      $$('.gal__th', gThumbs).forEach((b, k) => b.setAttribute('aria-current', k === idx ? 'true' : 'false'));
+      new Image().src = fs[(idx + 1) % fs.length].f; /* precarga la siguiente */
+    }
+    function galOpen(key, from) {
+      const g = GAL[key];
+      if (!g) return;
+      cur = g;
+      opener = from || null;
+      gTitle.textContent = g.t;
+      gThumbs.textContent = '';
+      g.fotos.forEach((p, k) => {
+        const b = document.createElement('button');
+        const im = document.createElement('img');
+        b.type = 'button';
+        b.className = 'gal__th';
+        b.setAttribute('aria-label', 'Ver foto ' + (k + 1) + ' de ' + g.fotos.length);
+        im.src = p.s; im.alt = ''; im.loading = 'lazy';
+        b.appendChild(im);
+        b.addEventListener('click', () => galShow(k));
+        gThumbs.appendChild(b);
+      });
+      const varias = g.fotos.length > 1;
+      gThumbs.hidden = !varias;
+      gPrev.hidden = !varias;
+      gNext.hidden = !varias;
+      gCta.textContent = g.cta || 'Agendar';
+      if (g.href) {
+        gCta.href = g.href;
+        gCta.removeAttribute('data-wa');
+        gCta.removeAttribute('target');
+        gCta.removeAttribute('rel');
+      } else {
+        gCta.setAttribute('data-wa', g.wa);
+        wireWA(gal);
+      }
+      galShow(0);
+      root.classList.add('gal-open');
+      if (typeof gal.showModal === 'function') gal.showModal(); else gal.setAttribute('open', '');
+    }
+    function galClose() {
+      if (typeof gal.close === 'function') gal.close(); else gal.removeAttribute('open');
+      root.classList.remove('gal-open');
+    }
+    document.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-gal]');
+      if (b) galOpen(b.dataset.gal, b);
+    });
+    gPrev.addEventListener('click', () => galShow(idx - 1));
+    gNext.addEventListener('click', () => galShow(idx + 1));
+    $('#galClose').addEventListener('click', galClose);
+    gCta.addEventListener('click', () => { if (cur && cur.href) galClose(); });
+    gal.addEventListener('click', (e) => { if (e.target === gal) galClose(); }); /* clic fuera de la caja */
+    gal.addEventListener('close', () => {
+      root.classList.remove('gal-open');
+      if (opener && opener.isConnected) opener.focus({ preventScroll: true });
+    });
+    gal.addEventListener('keydown', (e) => {
+      if (!cur || cur.fotos.length < 2) return;
+      if (e.key === 'ArrowLeft') { e.preventDefault(); galShow(idx - 1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); galShow(idx + 1); }
+    });
+    /* deslizar con el dedo */
+    let sx = null;
+    const stage = $('#galStage');
+    stage.addEventListener('pointerdown', (e) => { if (e.pointerType === 'touch') sx = e.clientX; });
+    stage.addEventListener('pointerup', (e) => {
+      if (sx === null) return;
+      const dx = e.clientX - sx;
+      sx = null;
+      if (Math.abs(dx) > 40 && cur && cur.fotos.length > 1) galShow(idx + (dx < 0 ? 1 : -1));
+    });
+  }
 
   /* ---------------------------------------------------------
      10 · Menú móvil
