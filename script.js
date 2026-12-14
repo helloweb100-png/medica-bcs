@@ -5,7 +5,9 @@
    ========================================================= */
 
 /* Único lugar donde vive el número de WhatsApp (formato internacional sin +) */
-const WHATSAPP_NUMBER = "525523006607";
+const WHATSAPP_NUMBER = "525658512165";
+/* Correo al que llegan las cotizaciones y las consultas de Soluciones empresariales */
+const EMAIL_EMPRESAS = "administracion_general@medicabcs.net";
 
 (function () {
   'use strict';
@@ -287,61 +289,6 @@ const WHATSAPP_NUMBER = "525523006607";
   const secP = (r) => clamp((vh() - r.top) / (vh() + r.height));
   const near = (r) => r.bottom > -vh() * 0.3 && r.top < vh() * 1.3;
 
-  /* 5a · Manifiesto B·C·S */
-  const mani = $('#nosotros');
-  const maniStage = $('#maniStage');
-  const mLetters = $$('.ml');
-  const mPanels = $$('.mp');
-  const mBar = $('.mani__bar');
-  let maniStep = -1;
-  function updMani() {
-    if (!mani || pinOff) return;
-    const r = mani.getBoundingClientRect();
-    if (!near(r)) return;
-    const p = pinP(r);
-    const step = p < 0.33 ? 0 : p < 0.66 ? 1 : 2;
-    const f = clamp((p - [0, 0.33, 0.66][step]) / 0.33);
-    mLetters.forEach((l, i) => {
-      l.classList.toggle('is-on', i === step);
-      l.classList.toggle('is-past', i < step);
-      l.style.setProperty('--fill', i < step ? 1 : i === step ? f.toFixed(3) : 0);
-    });
-    if (step !== maniStep) {
-      mPanels.forEach((m, i) => m.classList.toggle('is-on', i === step));
-      if (maniStage) maniStage.setAttribute('data-step', step);
-      maniStep = step;
-    }
-    if (mBar) mBar.style.setProperty('--p', p.toFixed(3));
-  }
-
-  /* 5b · Imagen que se abre */
-  const expSec = $('#experiencia');
-  const expStage = $('#expStage');
-  const expFrame = $('#expFrame');
-  const expImg = $('#expImg');
-  const expTitle = $('.exp__title');
-  const expEcg = $('#expEcg');
-  const easeOut = (t) => 1 - Math.pow(1 - t, 3);
-  function updExp() {
-    if (!expSec || pinOff) return;
-    const r = expSec.getBoundingClientRect();
-    if (!near(r)) return;
-    const p = pinP(r);
-    const e = easeOut(clamp(p / 0.7));
-    const mob = window.innerWidth < 900;
-    const st = mob ? { t: 42, b: 10, s: 14 } : { t: 36, b: 8, s: 30 };
-    const k = 1 - e;
-    expFrame.style.clipPath = 'inset(' + (st.t * k).toFixed(2) + '% ' + (st.s * k).toFixed(2) + '% ' + (st.b * k).toFixed(2) + '% ' + (st.s * k).toFixed(2) + '% round ' + (28 * k).toFixed(1) + 'px)';
-    if (expImg) expImg.style.transform = 'scale(' + (1.25 - 0.25 * e).toFixed(3) + ')';
-    const to = clamp(p / 0.28);
-    if (expTitle) {
-      expTitle.style.opacity = (1 - to).toFixed(3);
-      expTitle.style.transform = 'translateY(' + (-24 * to).toFixed(1) + 'px) scale(' + (1 - 0.1 * to).toFixed(3) + ')';
-    }
-    if (expEcg) expEcg.style.strokeDashoffset = (100 * (1 - clamp(p / 0.9))).toFixed(2);
-    expStage.classList.toggle('is-open', p > 0.7);
-  }
-
   /* 5c · Texto que se llena */
   const pers = $('#persona');
   const persTxt = $('#persTxt');
@@ -370,52 +317,6 @@ const WHATSAPP_NUMBER = "525523006607";
     const n = Math.round(pWords.length * clamp(p / 0.82));
     pWords.forEach((w, i) => w.classList.toggle('on', i < n));
     if (persEcg) persEcg.style.strokeDashoffset = (100 * (1 - clamp(p / 0.9))).toFixed(2);
-  }
-
-  /* 5d · Tu ruta */
-  const rutaSec = $('#ruta');
-  const rutaTrack = $('#rutaTrack');
-  const rutaVp = $('#rutaVp');
-  const rutaLine = $('#rutaLine');
-  const rutaComet = $('#rutaComet');
-  const rutaList = $('#rutaList');
-  const rutaV = $('.ruta__vline');
-  const rCards = $$('.rcard');
-  let rutaLen = 0;
-  try { rutaLen = rutaLine ? rutaLine.getTotalLength() : 0; } catch (e) { rutaLen = 0; }
-  function updRuta() {
-    if (!rutaSec) return;
-    if (pinOff) {
-      rCards.forEach((c) => c.classList.add('is-lit'));
-      if (rutaV) rutaV.style.setProperty('--vp', 1);
-      return;
-    }
-    const r = rutaSec.getBoundingClientRect();
-    if (!near(r)) return;
-    if (mqD.matches) {
-      const p = pinP(r);
-      const maxX = Math.max(0, rutaTrack.scrollWidth - rutaVp.clientWidth);
-      rutaTrack.style.transform = 'translate3d(' + (-maxX * p).toFixed(1) + 'px,0,0)';
-      const d = 0.1 + 0.9 * p;
-      rutaLine.style.strokeDashoffset = (100 * (1 - d)).toFixed(2);
-      if (rutaLen && rutaComet) {
-        const pt = rutaLine.getPointAtLength(rutaLen * d);
-        rutaComet.setAttribute('cx', pt.x.toFixed(1));
-        rutaComet.setAttribute('cy', pt.y.toFixed(1));
-      }
-      const tr = rutaTrack.getBoundingClientRect();
-      rCards.forEach((c) => {
-        const cr = c.getBoundingClientRect();
-        const frac = (cr.left - tr.left + cr.width / 2) / tr.width;
-        c.classList.toggle('is-lit', d >= frac - 0.01);
-      });
-    } else {
-      rutaTrack.style.transform = '';
-      const lr = rutaList.getBoundingClientRect();
-      const pr = clamp((vh() * 0.7 - lr.top) / lr.height);
-      if (rutaV) rutaV.style.setProperty('--vp', pr.toFixed(3));
-      rCards.forEach((c) => c.classList.toggle('is-lit', c.getBoundingClientRect().top < vh() * 0.68));
-    }
   }
 
   /* 5f · Contacto */
@@ -461,10 +362,7 @@ const WHATSAPP_NUMBER = "525523006607";
   function update() {
     ticking = false;
     updChrome();
-    updMani();
-    updExp();
     updPers();
-    updRuta();
     updContact();
     revealVisible();
   }
@@ -473,7 +371,7 @@ const WHATSAPP_NUMBER = "525523006607";
   }
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onScroll);
-  window.addEventListener('load', () => { rutaLen = rutaLine ? rutaLine.getTotalLength() : 0; update(); });
+  window.addEventListener('load', update);
   update();
 
   /* ---------------------------------------------------------
@@ -501,55 +399,6 @@ const WHATSAPP_NUMBER = "525523006607";
       });
       b.addEventListener('pointerleave', () => { b.style.setProperty('--tx', '0px'); b.style.setProperty('--ty', '0px'); });
     });
-  }
-
-  /* ---------------------------------------------------------
-     7 · Orientador interactivo
-     --------------------------------------------------------- */
-  const OR = {
-    consulta: { n: 'Consulta general', d: 'Valoración, diagnóstico y seguimiento para ti y los tuyos. Tu punto de partida.', ic: 'i-consulta', v: 'agendar' },
-    laboral: { n: 'Soluciones empresariales', d: 'Medicina laboral, paquetes empresariales y programas bajo las NOM para cuidar a tu equipo.', ic: 'i-empresa', href: '#empresas', cta: 'Conocer las soluciones empresariales' },
-    laboratorio: { n: 'Laboratorio', d: 'Estudios clínicos para detectar a tiempo y dar seguimiento.', ic: 'i-lab', v: 'agendar' },
-    ultrasonido: { n: 'Ultrasonido', d: 'Imagen clara para decidir con certeza y calma.', ic: 'i-eco', v: 'agendar' },
-    odonto: { n: 'Odontología', d: 'Sonrisas sanas: revisión, limpieza y tratamientos.', ic: 'i-diente', v: 'agendar' },
-    estetica: { n: 'Medicina estética', d: 'Retiro de lunares, manchas en la piel y aplicación de ácido hialurónico.', ic: 'i-estetica', v: 'agendar' },
-    heridas: { n: 'Clínica de heridas', d: 'Curaciones y seguimiento con técnica y cuidado.', ic: 'i-heridas', v: 'agendar' },
-    farmacia: { n: 'Farmacia', d: 'Tus medicamentos a la mano al salir de consulta.', ic: 'i-farmacia', v: 'consultar' }
-  };
-  const orChips = $$('#orChips .opt');
-  const orIdle = $('#orIdle');
-  const orRes = $('#orRes');
-  const orSec = $('#orientador');
-  let orUser = false, orVis = false, orIdx = 0;
-  function orSelect(key) {
-    const s = OR[key];
-    if (!s || !orRes) return;
-    orChips.forEach((c) => c.setAttribute('aria-checked', c.dataset.key === key ? 'true' : 'false'));
-    orIdle.hidden = true;
-    orRes.hidden = false;
-    orRes.innerHTML =
-      '<span class="orcard__bigic"><svg class="ic" aria-hidden="true"><use href="#' + s.ic + '"/></svg></span>' +
-      '<p class="orcard__small">Te recomendamos empezar por:</p>' +
-      '<h3>' + s.n + '</h3>' +
-      '<p>' + s.d + '</p>' +
-      (s.href
-        ? '<a class="btn btn--red" href="' + s.href + '">' + s.cta + '</a>'
-        : '<a class="btn btn--red" href="#contacto" data-wa="Hola, quiero ' + s.v + ' ' + s.n + ' en Médica BCS.">Estoy listo, quiero ' + s.v + ' ' + s.n + '</a>');
-    wireWA(orRes);
-    orRes.classList.remove('show');
-    void orRes.offsetWidth;
-    orRes.classList.add('show');
-  }
-  orChips.forEach((c) => c.addEventListener('click', () => { orUser = true; orSelect(c.dataset.key); }));
-  if (orSec && 'IntersectionObserver' in window) {
-    new IntersectionObserver((es) => { orVis = es[0].isIntersecting; }, { threshold: 0.35 }).observe(orSec);
-  }
-  if (!reduced && orChips.length) {
-    setInterval(() => {
-      if (orUser || !orVis || document.hidden) return;
-      orSelect(orChips[orIdx % orChips.length].dataset.key);
-      orIdx++;
-    }, 3500);
   }
 
   /* ---------------------------------------------------------
@@ -594,40 +443,9 @@ const WHATSAPP_NUMBER = "525523006607";
   }
 
   /* ---------------------------------------------------------
-     9 · Formulario → WhatsApp
+     9 · Soluciones empresariales: consultas y cotizaciones -> correo
      --------------------------------------------------------- */
-  const form = $('#waForm');
-  if (form) {
-    const nombre = $('#f-nombre');
-    const err = $('#err-nombre');
-    const fieldNombre = nombre.closest('.field');
-    nombre.addEventListener('input', () => { err.hidden = true; fieldNombre.classList.remove('is-bad'); nombre.removeAttribute('aria-invalid'); });
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const n = nombre.value.trim();
-      if (n.length < 2) {
-        err.hidden = false;
-        fieldNombre.classList.add('is-bad');
-        nombre.setAttribute('aria-invalid', 'true');
-        nombre.focus();
-        return;
-      }
-      if (!hasWA) return;
-      const quien = $('#f-quien').value;
-      const serv = $('#f-serv').value;
-      const msg = $('#f-msg').value.trim();
-      const que = serv ? serv : 'una consulta (aún no sé qué servicio)';
-      let text = 'Hola, soy ' + n + '. Quiero agendar ' + que + ' ' + quien + '.';
-      if (msg) text += ' ' + msg.replace(/[.\s]+$/, '') + '.';
-      text += ' (Vi la página de Médica BCS)';
-      window.open(waUrl(text), '_blank', 'noopener');
-    });
-  }
-
-  /* ---------------------------------------------------------
-     9b · Soluciones empresariales: consultas y cotizaciones -> WhatsApp
-     --------------------------------------------------------- */
-  $$('.wa-form').forEach((f) => {
+  $$('.mail-form').forEach((f) => {
     const kind = f.dataset.kind;
     const val = (name) => (f.elements[name] ? f.elements[name].value.trim() : '');
     const clearBad = (el) => {
@@ -651,22 +469,25 @@ const WHATSAPP_NUMBER = "525523006607";
         if (!first) first = el;
       });
       if (first) { first.focus(); return; }
-      if (!hasWA) return;
       const nombre = val('nombre');
       const empresa = val('empresa');
-      const msg = val('mensaje').replace(/[.\s]+$/, '');
-      const fin = (t) => (/[?!]$/.test(t) ? t : t + '.');
-      let text;
+      const msg = val('mensaje');
+      const serv = val('servicio');
+      const colab = val('colaboradores');
+      const L = [];
+      let asunto;
       if (kind === 'cotizacion') {
-        const serv = val('servicio');
-        const colab = val('colaboradores');
-        text = 'Hola, soy ' + nombre + ' de la empresa ' + empresa + '. Quiero una cotización' + (serv ? ' de ' + serv : ' de soluciones empresariales') + (colab ? ' para ' + colab + ' colaboradores' : '') + '.';
-        if (msg) text += ' ' + fin(msg);
+        asunto = 'Cotización de soluciones empresariales' + (empresa ? ' – ' + empresa : '');
+        L.push('Hola, soy ' + nombre + ' de la empresa ' + empresa + '. Quiero una cotización.', '');
+        L.push('Servicio: ' + (serv || 'Aún no lo sé'));
+        L.push('Colaboradores: ' + (colab || 'Prefiero decirlo después'));
+        if (msg) L.push('', msg);
       } else {
-        text = 'Hola, soy ' + nombre + (empresa ? ' de la empresa ' + empresa : '') + '. Tengo una consulta sobre las soluciones empresariales (medicina laboral): ' + fin(msg);
+        asunto = 'Consulta sobre soluciones empresariales' + (empresa ? ' – ' + empresa : '');
+        L.push('Hola, soy ' + nombre + (empresa ? ' de la empresa ' + empresa : '') + '. Tengo una consulta sobre las soluciones empresariales (medicina laboral):', '', msg);
       }
-      text += ' (Vi la página de Médica BCS)';
-      window.open(waUrl(text), '_blank', 'noopener');
+      L.push('', '(Enviado desde la página de Médica BCS)');
+      window.location.href = 'mailto:' + EMAIL_EMPRESAS + '?subject=' + encodeURIComponent(asunto) + '&body=' + encodeURIComponent(L.join('\n'));
     });
   });
 
@@ -678,40 +499,63 @@ const WHATSAPP_NUMBER = "525523006607";
   const wa1 = (n) => 'Hola, quiero agendar ' + n + ' en Médica BCS.';
   const GAL = {
     consulta: { t: 'Consulta general', wa: wa1('Consulta general'), fotos: [
-      foto('doctor-retrato', 'Doctor de Médica BCS con bata blanca', 'Nuestro equipo médico'),
-      foto('doctor-consultorio', 'Doctor de Médica BCS en un consultorio', 'Nuestra confianza, tu bienestar'),
-      foto('stock-consulta-3', 'Personal de salud revisando la presión arterial de una paciente', 'Valoración y seguimiento')] },
+      foto('dr-jaime', 'Presentación del Dr. Jaime Y. Rangel Reyes, médico general de Médica BCS', 'Dr. Jaime Y. Rangel Reyes'),
+      foto('dr-joab', 'Presentación del Dr. Joab Josué Rangel Reyes, médico cirujano de Médica BCS, especialista en pie diabético', 'Dr. Joab Josué Rangel Reyes'),
+      foto('consultorio', 'Consultorio de Médica BCS con escritorio, camilla de exploración y sillas', 'Nuestro consultorio')] },
     farmacia: { t: 'Farmacia', cta: 'Consultar', wa: 'Hola, quiero información de Farmacia en Médica BCS.', fotos: [
-      foto('stock-farmacia-1', 'Farmacia con estantes de medicamentos y productos', 'Tus medicamentos a la mano'),
-      foto('stock-farmacia-2', 'Pastillero semanal con medicamentos', 'Tu tratamiento, bien organizado'),
-      foto('stock-farmacia-3', 'Blísteres de medicamentos', 'Medicamentos para tu tratamiento')] },
+      foto('farmacia-entrada', 'Entrada de la farmacia de Médica BCS con su letrero', 'Entrada'),
+      foto('farmacia-mostrador', 'Interior de la farmacia con mostrador, mobiliario y estantes', 'Nuestra farmacia'),
+      foto('farmacia-anaqueles', 'Anaqueles de la farmacia con cajas de medicamentos', 'Anaqueles'),
+      foto('farmacia-medicamentos', 'Repisas de la farmacia con medicamentos ordenados', 'Medicamentos')] },
     laboratorio: { t: 'Laboratorio', wa: wa1('Laboratorio'), fotos: [
-      foto('toma-muestra', 'Toma de muestra de sangre a un trabajador', 'Toma de muestras'),
-      foto('revision-feria', 'Médico revisando a un trabajador con casco, con tubos de muestra sobre la mesa', 'Estudios clínicos')] },
+      foto('lab-flyer', 'Cartel del laboratorio clínico de Médica BCS: estudios clínicos y análisis de confianza', 'Laboratorio clínico'),
+      foto('lab-toma-muestras', 'Área de toma de muestras del laboratorio, con silla de extracción y mesa de material', 'Toma de muestras'),
+      foto('lab-equipo', 'Laboratorio con mesas de trabajo, equipo y repisas de material', 'Nuestro laboratorio')] },
     heridas: { t: 'Clínica de heridas', wa: wa1('Clínica de heridas'), fotos: [
-      foto('herida-1', 'Fotografía clínica de una herida en seguimiento'),
-      foto('herida-2', 'Fotografía clínica de una herida en seguimiento'),
-      foto('herida-3', 'Fotografía clínica de una herida en seguimiento')] },
+      foto('heridas-1', 'Consultorio de curaciones con camilla y mobiliario', 'Consultorio de curaciones'),
+      foto('heridas-2', 'Consultorio de curaciones visto desde otro ángulo', 'Consultorio de curaciones'),
+      foto('heridas-3', 'Instrumental de curación sobre un campo azul', 'Instrumental de curación'),
+      foto('heridas-4', 'Cartel «Transformamos tus heridas» con fotografías de antes y después', 'Resultados reales'),
+      foto('heridas-5', 'Fotografía clínica de una herida en seguimiento: día 1', 'Día 1'),
+      foto('heridas-6', 'Fotografía clínica de una herida en seguimiento: día 30', 'Día 30'),
+      foto('heridas-7', 'Fotografía clínica de una herida en seguimiento: día 75', 'Día 75')] },
     laboral: { t: 'Medicina laboral', cta: 'Ver soluciones empresariales', href: '#empresas', fotos: [
       foto('signos-vitales', 'Médica tomando signos vitales a un trabajador con chaleco reflectante', 'Valoración médica a trabajadores'),
       foto('medica-casco', 'Integrante del equipo de Médica BCS con casco y credencial en una planta industrial', 'En tu centro de trabajo'),
       foto('unidad-movil', 'Unidad móvil de Médica BCS con trabajadores esperando atención', 'Unidad móvil'),
-      foto('espirometria-2', 'Médico realizando una espirometría a una paciente dentro de la unidad móvil', 'Espirometría')] },
+      foto('espirometria-2', 'Médico realizando una espirometría a una paciente dentro de la unidad móvil', 'Espirometría'),
+      foto('vacunacion', 'Aplicación de una vacuna a un trabajador con casco durante una campaña de salud', 'Campañas de salud'),
+      foto('laboral-orientacion', 'Médica con bata de Médica BCS revisando formatos con un paciente en una mesa de atención', 'Atención médica laboral'),
+      foto('laboral-planta', 'Trabajadores con casco y chaleco reflectante conversando con personal de salud frente a una planta industrial', 'Jornada de salud en planta'),
+      foto('laboral-rayosx', 'Integrante del equipo con casco y lentes de seguridad junto a una unidad móvil con un letrero de rayos X', 'Estudios de rayos X en planta'),
+      foto('laboral-unidad', 'Unidad móvil verde de Médica BCS con personal médico en la puerta y trabajadores afuera', 'Unidad móvil en planta')] },
     paquetes: { t: 'Paquetes empresariales', cta: 'Ver soluciones empresariales', href: '#empresas', fotos: [
       foto('equipo-feria-salud', 'Equipo de Médica BCS en una feria de salud, frente a la lona de servicios', 'Nuestro equipo en una feria de salud'),
       foto('carpa-ambulancia', 'Carpa y ambulancia de Médica BCS en una jornada de salud en una planta', 'Jornada de salud en planta'),
-      foto('vacunacion', 'Aplicación de una vacuna a un trabajador con casco durante una campaña de salud', 'Campañas de salud')] },
+      foto('paquetes-folleto', 'Mano sosteniendo un folleto de Médica BCS de la temporada invernal 2026-2027', 'Temporada invernal'),
+      foto('paquetes-detalle', 'Mano sosteniendo calcetines navideños en una bolsa con etiqueta de Médica BCS', 'Un detalle de Médica BCS'),
+      foto('paquetes-carpa', 'Dos personas con casco sentadas ante una mesa azul bajo una carpa, en un jardín', 'Atención en tu empresa')] },
     odonto: { t: 'Odontología', wa: wa1('Odontología'), fotos: [
       foto('stock-odonto-1', 'Consultorio dental', 'Consultorio dental'),
       foto('stock-odonto-2', 'Revisión dental a una paciente', 'Revisión y limpieza'),
       foto('stock-odonto-3', 'Consultorio dental con sillón', 'Tratamientos')] },
-    estetica: { t: 'Medicina estética', wa: wa1('Medicina estética'), fotos: [
-      foto('stock-estetica-1', 'Tratamiento facial en cabina', 'Cuidado de la piel'),
-      foto('stock-estetica-2', 'Tratamiento facial con mascarilla', 'Tratamientos con enfoque médico'),
-      foto('stock-estetica-3', 'Productos para el cuidado de la piel', 'Cuida tu piel y tu imagen')] },
+    estetica: { t: 'Medicina estética', wa: wa1('Medicina estética'),
+      d: 'Retiro de lunares y verrugas con técnica de plasma de última generación, en un procedimiento ambulatorio de aproximadamente 1 hora. También rinomodelación con hilos tensores, tratamiento de bolsas en los ojos y aplicación de botox. Escríbenos para valorar tu caso. Las fotos de antes y después son de pacientes de Médica BCS; los resultados pueden variar en cada persona.',
+      fotos: [
+      foto('estetica-1', 'Cartel de retiro de lunares y verrugas con técnica de plasma, con fotografías de antes y después', 'Retiro de lunares y verrugas'),
+      foto('estetica-2', 'Cartel «Adiós lunares indeseados» con fotografías de antes y después', 'Antes y después: lunares'),
+      foto('estetica-3', 'Fotografías de antes, tratamiento y después de un tratamiento facial', 'Antes y después: tratamiento facial'),
+      foto('estetica-4', 'Contorno de ojos antes y después del tratamiento de bolsas en los ojos', 'Antes y después: bolsas en los ojos'),
+      foto('estetica-5', 'Cartel de rinomodelación con hilos tensores con fotografías de antes y después', 'Rinomodelación con hilos tensores'),
+      foto('estetica-7', 'Rostro con una jeringa cerca de la ceja: aplicación de botox', 'Aplicación de botox')] },
     ultrasonido: { t: 'Ultrasonido', wa: wa1('Ultrasonido'), fotos: [
-      foto('stock-ultrasonido-1', 'Médicos revisando una imagen de estudio en un monitor', 'Imagen clara para decidir'),
-      foto('stock-consulta-2', 'Médica conversando con una paciente sobre sus resultados', 'Resultados explicados con claridad')] },
+      foto('us-flyer-ultrasonidos', 'Cartel «Ya contamos con ultrasonidos» con los estudios disponibles', 'Estudios que realizamos'),
+      foto('us-flyer-obstetrico', 'Cartel de ultrasonido obstétrico con los servicios disponibles', 'Ultrasonido obstétrico'),
+      foto('us-sala', 'Sala de ultrasonido diagnóstico de Médica BCS con camilla y el logotipo en la pared', 'Sala de ultrasonido'),
+      foto('us-equipo-sala', 'Equipo de ultrasonido con transductor en la sala de estudios', 'Equipo de ultrasonido'),
+      foto('us-equipo-1', 'Equipo de ultrasonido portátil con teclado y pantalla', 'Equipo de ultrasonido'),
+      foto('us-equipo-2', 'Equipo de ultrasonido con una imagen en pantalla', 'Imagen de ultrasonido'),
+      foto('us-placa', 'Placa de reconocimiento con el nombre del Dr. Jaime Yahel Rangel Reyes')] },
     'e-lab': { t: 'Laboratorio clínico para empresas', cta: 'Pedir cotización', href: '#emp-cotizaciones', fotos: [
       foto('toma-muestra', 'Toma de muestra de sangre a un trabajador durante una feria de salud', 'Toma de muestras'),
       foto('revision-feria', 'Médico revisando a un trabajador con casco, con tubos de muestra sobre la mesa', 'Revisión médica'),
@@ -729,7 +573,7 @@ const WHATSAPP_NUMBER = "525523006607";
   const gal = $('#gal');
   if (gal) {
     const gImg = $('#galImg'), gCap = $('#galCap'), gThumbs = $('#galThumbs'), gCount = $('#galCount');
-    const gCta = $('#galCta'), gTitle = $('#gal-t'), gPrev = $('#galPrev'), gNext = $('#galNext');
+    const gCta = $('#galCta'), gTitle = $('#gal-t'), gPrev = $('#galPrev'), gNext = $('#galNext'), gDesc = $('#galDesc');
     let cur = null, idx = 0, opener = null;
 
     function galShow(i) {
@@ -750,6 +594,8 @@ const WHATSAPP_NUMBER = "525523006607";
       cur = g;
       opener = from || null;
       gTitle.textContent = g.t;
+      gDesc.textContent = g.d || '';
+      gDesc.hidden = !g.d;
       gThumbs.textContent = '';
       g.fotos.forEach((p, k) => {
         const b = document.createElement('button');

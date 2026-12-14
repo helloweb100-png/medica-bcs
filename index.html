@@ -39,9 +39,10 @@ setTimeout(function(){c.remove('is-loading')},2400);
   "@context": "https://schema.org",
   "@type": "MedicalClinic",
   "name": "Médica BCS",
-  "description": "Clínica de atención integral: bienestar, cuidado y salud en un solo lugar. Consulta general, farmacia, laboratorio, clínica de heridas, medicina laboral, paquetes empresariales, odontología, medicina estética (retiro de lunares, manchas en la piel y aplicación de ácido hialurónico) y ultrasonido.",
+  "description": "Clínica de atención integral: bienestar, cuidado y salud en un solo lugar. Consulta general, farmacia, laboratorio, clínica de heridas, medicina laboral, paquetes empresariales, odontología, medicina estética (retiro de lunares y verrugas, rinomodelación con hilos tensores, tratamiento de bolsas en los ojos y aplicación de botox y de ácido hialurónico), ultrasonido, procedimientos básicos, sondas y soluciones, oído y nariz, anticoncepción, canalización a especialidades y urgencias básicas.",
   "telephone": "+525658512165",
-  "email": "direccion_general@medicabcs.net",
+  "email": "administracion_general@medicabcs.net",
+  "sameAs": ["https://www.facebook.com/share/1KHEwgimzB/?mibextid=wwXIfr", "https://www.instagram.com/medicabcs?knvt=OW5zbnR1M2J3Mzg="],
   "address": {"@type": "PostalAddress", "streetAddress": "Av. del Maestro #111", "postalCode": "52600", "addressLocality": "Santiago Tianguistenco de Galeana", "addressRegion": "Estado de México", "addressCountry": "MX"},
   "logo": "assets/logo.png",
   "image": "assets/logo.png",
@@ -56,7 +57,13 @@ setTimeout(function(){c.remove('is-loading')},2400);
     {"@type": "Service", "name": "Paquetes empresariales"},
     {"@type": "MedicalProcedure", "name": "Odontología"},
     {"@type": "MedicalProcedure", "name": "Medicina estética"},
-    {"@type": "MedicalTest", "name": "Ultrasonido"}
+    {"@type": "MedicalTest", "name": "Ultrasonido"},
+    {"@type": "MedicalProcedure", "name": "Procedimientos básicos"},
+    {"@type": "MedicalProcedure", "name": "Sondas y soluciones"},
+    {"@type": "MedicalProcedure", "name": "Oído y nariz"},
+    {"@type": "MedicalProcedure", "name": "Anticoncepción"},
+    {"@type": "Service", "name": "Canalización a especialidades y subespecialidades médicas de 2.º y 3.er nivel"},
+    {"@type": "MedicalProcedure", "name": "Urgencias básicas"}
   ]
 }
 </script>
@@ -65,10 +72,10 @@ setTimeout(function(){c.remove('is-loading')},2400);
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    {"@type": "Question", "name": "¿Qué servicios ofrecen?", "acceptedAnswer": {"@type": "Answer", "text": "Ofrecemos consulta general, farmacia, laboratorio, clínica de heridas, medicina laboral, paquetes empresariales, odontología, medicina estética y ultrasonido."} },
+    {"@type": "Question", "name": "¿Qué servicios ofrecen?", "acceptedAnswer": {"@type": "Answer", "text": "Ofrecemos consulta general, farmacia, laboratorio, clínica de heridas, medicina laboral, paquetes empresariales, odontología, medicina estética y ultrasonido, además de procedimientos básicos, sondas y soluciones, oído y nariz, anticoncepción, canalización a especialidades y urgencias básicas."} },
     {"@type": "Question", "name": "¿Atienden a empresas?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. En Soluciones empresariales ofrecemos medicina laboral, paquetes empresariales y programas bajo las NOM de la STPS y la SSA. Puedes pedir una consulta o una cotización desde esa sección."} },
     {"@type": "Question", "name": "¿Tienen laboratorio y farmacia?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, ofrecemos ambos servicios, además de ultrasonido, para que resuelvas más en menos visitas."} },
-    {"@type": "Question", "name": "¿Qué incluye la medicina estética?", "acceptedAnswer": {"@type": "Answer", "text": "Retiro de lunares, tratamiento de manchas en la piel y aplicación de ácido hialurónico. Escríbenos para valorar tu caso."} },
+    {"@type": "Question", "name": "¿Qué incluye la medicina estética?", "acceptedAnswer": {"@type": "Answer", "text": "Retiro de lunares y verrugas, rinomodelación con hilos tensores, tratamiento de bolsas en los ojos y aplicación de botox y de ácido hialurónico. Escríbenos para valorar tu caso."} },
     {"@type": "Question", "name": "¿Cómo agendo mi consulta?", "acceptedAnswer": {"@type": "Answer", "text": "Escríbenos por WhatsApp, cuéntanos qué necesitas y te orientamos para agendar."} },
     {"@type": "Question", "name": "¿Dónde están y qué horario tienen?", "acceptedAnswer": {"@type": "Answer", "text": "Estamos en Av. del Maestro #111, C.P. 52600, Santiago Tianguistenco de Galeana, Estado de México. Escríbenos por WhatsApp y te compartimos los horarios al instante."} },
     {"@type": "Question", "name": "¿Esta página sustituye una consulta médica?", "acceptedAnswer": {"@type": "Answer", "text": "No. La información de esta página es orientativa; para valorar tu caso necesitas una consulta."} }
@@ -119,6 +126,15 @@ setTimeout(function(){c.remove('is-loading')},2400);
     <symbol id="i-tel" viewBox="0 0 48 48"><path d="M13 6h7l3.500 10-5 3a26 26 0 0 0 11.500 11.500l3-5 10 3.500v7a3 3 0 0 1-3 3C22 39 9 26 9 9a3 3 0 0 1 3-3z"/></symbol>
     <symbol id="i-mail" viewBox="0 0 48 48"><rect x="5" y="10" width="38" height="28" rx="4"/><path d="M6 14l18 14 18-14" stroke="#EF3B4E"/></symbol>
     <symbol id="i-pin" viewBox="0 0 48 48"><path d="M24 43S9 30 9 19a15 15 0 0 1 30 0c0 11-15 24-15 24z"/><circle cx="24" cy="19" r="5" stroke="#EF3B4E"/></symbol>
+    <!-- Iconos añadidos: categorías de servicios, redes sociales -->
+    <symbol id="i-jeringa" viewBox="0 0 48 48"><g transform="rotate(45 24 24)"><path d="M24 3v7M18 3h12"/><rect x="18" y="10" width="12" height="22" rx="2"/><path d="M18 17h4M18 22h4M18 27h4"/><path d="M24 32v12" stroke="#EF3B4E"/></g></symbol>
+    <symbol id="i-suero" viewBox="0 0 48 48"><path d="M17 5h14"/><path d="M19 5v3M29 5v3"/><rect x="13" y="8" width="22" height="22" rx="6"/><path d="M13 19h22"/><path d="M24 30v6"/><path d="M24 36c-2 3-3 4.500-3 6a3 3 0 0 0 6 0c0-1.500-1-3-3-6z" stroke="#EF3B4E"/></symbol>
+    <symbol id="i-oido" viewBox="0 0 48 48"><path d="M13 22a11 11 0 0 1 22 0c0 7-6 9-6 14a5.500 5.500 0 0 1-11 0"/><path d="M19 22a5 5 0 0 1 10 0c0 3.500-3.500 4.500-3.500 8" stroke="#EF3B4E"/></symbol>
+    <symbol id="i-anticon" viewBox="0 0 48 48"><path d="M24 5l15 5.500v10.500c0 10-6.500 17-15 21C15.500 38 9 31 9 21V10.500z"/><path d="M24 31c-5-3.500-7.500-6-7.500-8.500a3.800 3.800 0 0 1 7.500-.8 3.800 3.800 0 0 1 7.500.8c0 2.500-2.500 5-7.500 8.500z" stroke="#EF3B4E"/></symbol>
+    <symbol id="i-urgencia" viewBox="0 0 48 48"><path d="M10 40h28"/><path d="M13 40V27a11 11 0 0 1 22 0v13"/><path d="M24 4v5M8 11l3.500 3.500M40 11l-3.500 3.500" stroke="#EF3B4E"/><path d="M20 33h8M24 29v8"/></symbol>
+    <symbol id="i-correo" viewBox="0 0 48 48"><rect x="5" y="10" width="38" height="28" rx="4"/><path d="M6 14l18 14 18-14"/></symbol>
+    <symbol id="i-facebook" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M13.500 22v-8.200h2.800l.5-3.400h-3.300V8.300c0-1 .3-1.600 1.700-1.600H17V3.700c-.3 0-1.300-.1-2.400-.1-2.400 0-4 1.500-4 4.200v2.600H7.800v3.400h2.800V22z"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3.500" y="3.500" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.200" cy="6.800" r="1" fill="currentColor" stroke="none"/></symbol>
   </defs>
 </svg>
 
@@ -157,7 +173,6 @@ setTimeout(function(){c.remove('is-loading')},2400);
     <nav class="hd__nav" aria-label="Navegación principal">
       <a href="#servicios">Servicios</a>
       <a class="hd__emp" href="#empresas">Soluciones empresariales</a>
-      <a class="hd__opt" href="#ruta">Tu ruta</a>
       <a href="#preguntas">Preguntas</a>
       <a href="#contacto">Contacto</a>
     </nav>
@@ -170,25 +185,21 @@ setTimeout(function(){c.remove('is-loading')},2400);
   <nav aria-label="Menú móvil">
     <a href="#servicios" style="--i:0">Servicios</a>
     <a href="#empresas" style="--i:1">Soluciones empresariales</a>
-    <a href="#ruta" style="--i:2">Tu ruta</a>
-    <a href="#preguntas" style="--i:3">Preguntas</a>
-    <a href="#contacto" style="--i:4">Contacto</a>
+    <a href="#preguntas" style="--i:2">Preguntas</a>
+    <a href="#contacto" style="--i:3">Contacto</a>
   </nav>
-  <a class="btn btn--red menu__cta" href="#contacto" data-wa="Hola, quiero agendar una consulta en Médica BCS." style="--i:5">Quiero agendar mi consulta</a>
+  <a class="btn btn--red menu__cta" href="#contacto" data-wa="Hola, quiero agendar una consulta en Médica BCS." style="--i:4">Quiero agendar mi consulta</a>
 </div>
 
 <nav class="dots" id="dots" aria-label="Secciones de la página">
   <a href="#inicio" data-tip="Inicio"><i></i></a>
-  <a href="#nosotros" data-tip="BCS"><i></i></a>
   <a href="#servicios" data-tip="Servicios"><i></i></a>
   <a href="#empresas" data-tip="Soluciones empresariales"><i></i></a>
-  <a href="#orientador" data-tip="¿Qué necesitas?"><i></i></a>
-  <a href="#experiencia" data-tip="Experiencia"><i></i></a>
   <a href="#persona" data-tip="Tú"><i></i></a>
   <a href="#necesidades" data-tip="Para cada necesidad"><i></i></a>
-  <a href="#ruta" data-tip="Tu ruta"><i></i></a>
   <a href="#preguntas" data-tip="Preguntas"><i></i></a>
   <a href="#contacto" data-tip="Contacto"><i></i></a>
+  <a href="#video" data-tip="Instalaciones"><i></i></a>
 </nav>
 
 <main id="contenido">
@@ -216,7 +227,7 @@ setTimeout(function(){c.remove('is-loading')},2400);
       <p class="hero__sub">Atención personal, confidencialidad y calidez humana.</p>
       <div class="hero__ctas">
         <a class="btn btn--red" href="#contacto" data-wa="Hola, quiero agendar una consulta en Médica BCS." data-magnet><svg class="ic-fill" aria-hidden="true"><use href="#i-wa"/></svg>Quiero agendar mi consulta</a>
-        <a class="btn btn--line" href="#servicios" data-magnet>Ver los 9 servicios <svg class="ic-s" aria-hidden="true"><use href="#i-down"/></svg></a>
+        <a class="btn btn--line" href="#servicios" data-magnet>Ver nuestros servicios <svg class="ic-s" aria-hidden="true"><use href="#i-down"/></svg></a>
       </div>
       <p class="hero__micro">Escríbenos y te orientamos por WhatsApp. Horarios al instante.</p>
     </div>
@@ -256,7 +267,7 @@ setTimeout(function(){c.remove('is-loading')},2400);
         <span class="heart3d__shadow" aria-hidden="true"></span>
 
         <div class="fcard fcard--1" data-depth="26" aria-hidden="true"><div class="fcard__in glass">
-          <strong>9 servicios</strong>
+          <strong>Nuestros servicios</strong>
           <svg class="mini-ecg" viewBox="0 0 80 28" focusable="false"><path d="M0 14h14l5-8 5 16 6-22 6 26 5-12h39" fill="none" stroke="#EF3B4E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" pathLength="100"/></svg>
         </div></div>
         <div class="fcard fcard--2" data-depth="-18" aria-hidden="true"><div class="fcard__in glass">
@@ -307,56 +318,20 @@ setTimeout(function(){c.remove('is-loading')},2400);
   </div>
 </section>
 
-<!-- ===== S2 · MANIFIESTO B·C·S (pin) ===== -->
-<section class="mani" id="nosotros" data-pin aria-labelledby="mani-t">
-  <div class="mani__stage" id="maniStage" data-step="0">
-    <h2 class="sr-only" id="mani-t">BCS: Bienestar, Cuidado y Salud</h2>
-    <div class="mani__grid wrap">
-      <div class="mani__letters" aria-hidden="true">
-        <span class="ml is-on" style="--fill:1">B</span>
-        <span class="ml" style="--fill:1">C</span>
-        <span class="ml" style="--fill:1">S</span>
-      </div>
-      <div class="mani__side">
-        <div class="mani__panels">
-          <article class="mp is-on">
-            <p class="eyebrow">B · Bienestar</p>
-            <h3>Todo empieza en sentirte bien.</h3>
-            <p>Cuidamos de ti y de tu familia para que cada día se sienta más ligero.</p>
-          </article>
-          <article class="mp">
-            <p class="eyebrow">C · Cuidado</p>
-            <h3>Te escuchamos de verdad.</h3>
-            <p>Te explicamos con claridad y te acompañamos en cada paso, sin prisas.</p>
-          </article>
-          <article class="mp">
-            <p class="eyebrow">S · Salud</p>
-            <h3>Prevenir, diagnosticar, tratar.</h3>
-            <p>Consulta, estudios y medicamentos con un mismo equipo, para que resuelvas más en menos visitas.</p>
-          </article>
-        </div>
-        <div class="mani__bar" aria-hidden="true"><span>B</span><span>C</span><span>S</span><i class="mani__dot"></i></div>
-      </div>
-    </div>
-    <img class="mani__heart" src="assets/logo-icono.png" alt="" width="70" height="65" aria-hidden="true">
-  </div>
-</section>
-
 <!-- ===== S3 · SERVICIOS · BENTO 3D ===== -->
 <section class="sec sec--services" id="servicios" aria-labelledby="serv-t">
   <div class="wrap">
     <header class="sh rv">
-      <p class="eyebrow">Nuestros servicios</p>
-      <h2 id="serv-t">Nueve servicios. Una sola puerta.</h2>
+      <p class="eyebrow">Una sola puerta</p>
+      <h2 id="serv-t">Nuestros servicios</h2>
       <p>Elige lo que necesitas hoy; aquí mismo puedes resolver también lo que viene después.</p>
     </header>
 
     <div class="bento">
       <article class="tile tile--photo t1 rv" style="--d:0ms">
         <div class="tile__in" data-tilt>
-          <div class="tile__bg"><img src="assets/fotos/doctor-retrato.jpg" alt="Doctor de Médica BCS con bata blanca" loading="lazy" decoding="async" style="object-position:center 16%" onerror="this.style.display='none'"><span class="tile__shade"></span></div><span class="tile__glow"></span>
+          <div class="tile__bg"><img src="assets/fotos/consultorio.jpg" alt="Consultorio de Médica BCS con escritorio y camilla de exploración" loading="lazy" decoding="async" style="object-position:center 82%" onerror="this.style.display='none'"><span class="tile__shade"></span></div><span class="tile__glow"></span>
           <div class="tile__body">
-            <span class="tile__num">01</span>
             <span class="tile__ico"><svg class="ic" aria-hidden="true"><use href="#i-consulta"/></svg></span>
             <h3>Consulta general</h3>
             <p>Valoración, diagnóstico y seguimiento para ti y los tuyos. Tu punto de partida.</p>
@@ -372,7 +347,6 @@ setTimeout(function(){c.remove('is-loading')},2400);
         <div class="tile__in" data-tilt>
           <div class="tile__bg"></div><span class="tile__glow"></span>
           <div class="tile__body">
-            <span class="tile__num">02</span>
             <span class="tile__ico"><svg class="ic" aria-hidden="true"><use href="#i-farmacia"/></svg></span>
             <h3>Farmacia</h3>
             <p>Tus medicamentos a la mano al salir de consulta.</p>
@@ -386,9 +360,8 @@ setTimeout(function(){c.remove('is-loading')},2400);
 
       <article class="tile tile--photo t3 rv" style="--d:140ms">
         <div class="tile__in" data-tilt>
-          <div class="tile__bg"><img src="assets/fotos/toma-muestra.jpg" alt="Toma de muestra de sangre a un trabajador durante una feria de salud" loading="lazy" decoding="async" style="object-position:center 35%" onerror="this.style.display='none'"><span class="tile__shade"></span></div><span class="tile__glow"></span>
+          <div class="tile__bg"><img src="assets/fotos/lab-toma-muestras.jpg" alt="Área de toma de muestras del laboratorio de Médica BCS" loading="lazy" decoding="async" style="object-position:center 62%" onerror="this.style.display='none'"><span class="tile__shade"></span></div><span class="tile__glow"></span>
           <div class="tile__body">
-            <span class="tile__num">03</span>
             <span class="tile__ico"><svg class="ic" aria-hidden="true"><use href="#i-lab"/></svg></span>
             <h3>Laboratorio</h3>
             <p>Estudios clínicos para detectar a tiempo y dar seguimiento.</p>
@@ -404,7 +377,6 @@ setTimeout(function(){c.remove('is-loading')},2400);
         <div class="tile__in" data-tilt>
           <div class="tile__bg"></div><span class="tile__glow"></span>
           <div class="tile__body">
-            <span class="tile__num">04</span>
             <span class="tile__ico"><svg class="ic" aria-hidden="true"><use href="#i-heridas"/></svg></span>
             <h3>Clínica de heridas</h3>
             <p>Curaciones y seguimiento con técnica y cuidado.</p>
@@ -420,7 +392,6 @@ setTimeout(function(){c.remove('is-loading')},2400);
         <div class="tile__in" data-tilt>
           <div class="tile__bg"><img src="assets/fotos/signos-vitales.jpg" alt="Médica tomando signos vitales a un trabajador con chaleco reflectante" loading="lazy" decoding="async" style="object-position:center 30%" onerror="this.style.display='none'"><span class="tile__shade"></span></div><span class="tile__glow"></span>
           <div class="tile__body">
-            <span class="tile__num">05</span>
             <span class="tile__ico"><svg class="ic" aria-hidden="true"><use href="#i-laboral"/></svg></span>
             <h3>Medicina laboral</h3>
             <p>Atención médica para el sector empresarial e industrial.</p>
@@ -436,7 +407,6 @@ setTimeout(function(){c.remove('is-loading')},2400);
         <div class="tile__in" data-tilt>
           <div class="tile__bg"><img src="assets/fotos/equipo-feria-salud.jpg" alt="Equipo de Médica BCS en una feria de salud" loading="lazy" decoding="async" style="object-position:center 45%" onerror="this.style.display='none'"><span class="tile__shade"></span></div><span class="tile__glow"></span>
           <div class="tile__body">
-            <span class="tile__num">06</span>
             <span class="tile__ico"><svg class="ic" aria-hidden="true"><use href="#i-paquete"/></svg></span>
             <h3>Paquetes empresariales</h3>
             <p>Programas de salud para tu empresa bajo las NOM.</p>
@@ -452,7 +422,6 @@ setTimeout(function(){c.remove('is-loading')},2400);
         <div class="tile__in" data-tilt>
           <div class="tile__bg"></div><span class="tile__glow"></span>
           <div class="tile__body">
-            <span class="tile__num">07</span>
             <span class="tile__ico"><svg class="ic" aria-hidden="true"><use href="#i-diente"/></svg></span>
             <h3>Odontología</h3>
             <p>Sonrisas sanas: revisión, limpieza y tratamientos.</p>
@@ -468,10 +437,9 @@ setTimeout(function(){c.remove('is-loading')},2400);
         <div class="tile__in" data-tilt>
           <div class="tile__bg"></div><span class="tile__glow"></span>
           <div class="tile__body">
-            <span class="tile__num">08</span>
             <span class="tile__ico"><svg class="ic" aria-hidden="true"><use href="#i-estetica"/></svg></span>
             <h3>Medicina estética</h3>
-            <p>Retiro de lunares, manchas en la piel y aplicación de ácido hialurónico.</p>
+            <p>Retiro de lunares y verrugas, rinomodelación, botox y ácido hialurónico.</p>
             <div class="tile__acts">
               <a class="tile__link" href="#contacto" data-wa="Hola, quiero agendar Medicina estética en Médica BCS.">Agendar <svg class="ic-s" aria-hidden="true"><use href="#i-arrow"/></svg></a>
               <button class="tile__fotos" type="button" data-gal="estetica" aria-haspopup="dialog" aria-label="Ver fotos de Medicina estética"><svg class="ic-s" aria-hidden="true"><use href="#i-camara"/></svg>Ver fotos</button>
@@ -484,7 +452,6 @@ setTimeout(function(){c.remove('is-loading')},2400);
         <div class="tile__in" data-tilt>
           <div class="tile__bg"></div><span class="tile__glow"></span>
           <div class="tile__body">
-            <span class="tile__num">09</span>
             <span class="tile__ico"><svg class="ic" aria-hidden="true"><use href="#i-eco"/></svg></span>
             <h3>Ultrasonido</h3>
             <p>Imagen clara para decidir con certeza y calma.</p>
@@ -495,6 +462,46 @@ setTimeout(function(){c.remove('is-loading')},2400);
           </div>
         </div>
       </article>
+    </div>
+
+    <div class="more">
+      <header class="more__hd rv">
+        <p class="eyebrow">Y además</p>
+        <h3 id="more-t">Lo que también puedes resolver aquí</h3>
+      </header>
+      <ul class="more__grid" aria-labelledby="more-t">
+        <li class="mc rv" style="--d:0ms"><div class="mc__in">
+          <span class="mc__ic"><svg class="ic" aria-hidden="true"><use href="#i-jeringa"/></svg></span>
+          <h4>Básicos</h4>
+          <ul class="mc__list"><li>Micronebulizaciones</li><li>Toma de presión</li><li>Toma de glucosa</li><li>Sutura de heridas</li><li>Aplicación de inyección</li><li>Aplicación de vacunas</li><li>Certificados médicos</li><li>Pruebas rápidas de COVID e influenza</li></ul>
+        </div></li>
+        <li class="mc rv" style="--d:80ms"><div class="mc__in">
+          <span class="mc__ic"><svg class="ic" aria-hidden="true"><use href="#i-suero"/></svg></span>
+          <h4>Sondas y soluciones</h4>
+          <ul class="mc__list"><li>Administración de medicamentos intravenosos</li><li>Sonda urinaria</li><li>Sonda nasogástrica</li><li>Retiro de sonda</li></ul>
+        </div></li>
+        <li class="mc rv" style="--d:160ms"><div class="mc__in">
+          <span class="mc__ic"><svg class="ic" aria-hidden="true"><use href="#i-oido"/></svg></span>
+          <h4>Oído y nariz</h4>
+          <ul class="mc__list"><li>Lavado de oído</li><li>Lavado nasal</li><li>Extracción de cuerpo extraño</li><li>Taponamiento nasal</li></ul>
+        </div></li>
+        <li class="mc rv" style="--d:0ms"><div class="mc__in">
+          <span class="mc__ic"><svg class="ic" aria-hidden="true"><use href="#i-anticon"/></svg></span>
+          <h4>Anticoncepción</h4>
+          <ul class="mc__list"><li>Colocación de implante</li><li>Retiro de implante</li><li>Colocación de DIU</li><li>Retiro de DIU</li><li>Orientación ginecológica</li></ul>
+        </div></li>
+        <li class="mc rv" style="--d:80ms"><div class="mc__in">
+          <span class="mc__ic"><svg class="ic" aria-hidden="true"><use href="#i-vincula"/></svg></span>
+          <h4>Canalización a cualquier especialidad y subespecialidad médica de 2.º y 3.er nivel</h4>
+          <ul class="mc__list"><li>Cardiología</li><li>Ginecología</li><li>Pediatría</li><li>Cirugía</li><li>Traumatología</li></ul>
+        </div></li>
+        <li class="mc rv" style="--d:160ms"><div class="mc__in">
+          <span class="mc__ic"><svg class="ic" aria-hidden="true"><use href="#i-urgencia"/></svg></span>
+          <h4>Urgencias básicas</h4>
+          <p>Escríbenos y te orientamos.</p>
+          <a class="mc__link" href="#contacto" data-wa="Hola, quiero información sobre urgencias básicas en Médica BCS.">Consultar <svg class="ic-s" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div></li>
+      </ul>
     </div>
   </div>
 </section>
@@ -586,7 +593,7 @@ setTimeout(function(){c.remove('is-loading')},2400);
       </header>
       <div class="eform__grid">
 
-        <form class="form eform wa-form rv" id="emp-consultas" data-kind="consulta" novalidate aria-labelledby="ec-t">
+        <form class="form eform mail-form rv" id="emp-consultas" data-kind="consulta" novalidate aria-labelledby="ec-t">
           <div class="eform__hd">
             <span class="eform__ic"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg></span>
             <div><h4 class="form__t" id="ec-t">Consultas</h4><p>¿Tienes dudas sobre medicina laboral o sobre nuestros servicios para empresas? Escríbenos.</p></div>
@@ -605,11 +612,11 @@ setTimeout(function(){c.remove('is-loading')},2400);
             <textarea id="ec-msg" name="mensaje" rows="3" required data-req placeholder="Cuéntanos qué te gustaría saber"></textarea>
             <p class="field__err" role="alert" hidden>Escribe tu consulta para poder orientarte.</p>
           </div>
-          <button class="btn btn--red btn--block form__submit" type="submit" data-magnet><svg class="ic-fill" aria-hidden="true"><use href="#i-wa"/></svg>Enviar consulta por WhatsApp</button>
-          <p class="form__micro">Se abrirá WhatsApp con tu mensaje listo. Sin compromiso.</p>
+          <button class="btn btn--red btn--block form__submit" type="submit" data-magnet><svg class="ic" aria-hidden="true"><use href="#i-correo"/></svg>Enviar consulta por correo</button>
+          <p class="form__micro">Se abrirá tu correo con el mensaje listo. Sin compromiso.<br>¿No se abre? Escríbenos a <a class="lnk" href="mailto:administracion_general@medicabcs.net">administracion_<wbr>general@medicabcs.net</a></p>
         </form>
 
-        <form class="form eform wa-form rv" id="emp-cotizaciones" data-kind="cotizacion" style="--d:120ms" novalidate aria-labelledby="eq-t">
+        <form class="form eform mail-form rv" id="emp-cotizaciones" data-kind="cotizacion" style="--d:120ms" novalidate aria-labelledby="eq-t">
           <div class="eform__hd">
             <span class="eform__ic"><svg class="ic" aria-hidden="true"><use href="#i-paquete"/></svg></span>
             <div><h4 class="form__t" id="eq-t">Cotizaciones</h4><p>Cuéntanos de tu empresa y qué necesitas, y te preparamos una cotización.</p></div>
@@ -653,63 +660,13 @@ setTimeout(function(){c.remove('is-loading')},2400);
             <label for="eq-msg">Mensaje <span class="opt-txt">(opcional)</span></label>
             <textarea id="eq-msg" name="mensaje" rows="3" placeholder="Cuéntanos brevemente qué necesita tu empresa"></textarea>
           </div>
-          <button class="btn btn--red btn--block form__submit" type="submit" data-magnet><svg class="ic-fill" aria-hidden="true"><use href="#i-wa"/></svg>Solicitar cotización por WhatsApp</button>
-          <p class="form__micro">Se abrirá WhatsApp con tu mensaje listo. Sin compromiso.</p>
+          <button class="btn btn--red btn--block form__submit" type="submit" data-magnet><svg class="ic" aria-hidden="true"><use href="#i-correo"/></svg>Solicitar cotización por correo</button>
+          <p class="form__micro">Se abrirá tu correo con el mensaje listo. Sin compromiso.<br>¿No se abre? Escríbenos a <a class="lnk" href="mailto:administracion_general@medicabcs.net">administracion_<wbr>general@medicabcs.net</a></p>
         </form>
 
       </div>
     </div>
 
-  </div>
-</section>
-
-<!-- ===== S4 · ORIENTADOR ===== -->
-<section class="sec sec--white sec--or" id="orientador" aria-labelledby="or-t">
-  <div class="wrap or__grid">
-    <div class="or__left rv">
-      <p class="eyebrow">Tu mejor punto de partida</p>
-      <h2 id="or-t">Cuéntanos qué necesitas y te decimos con quién empezar.</h2>
-      <div class="chips" id="orChips" role="radiogroup" aria-label="¿Qué necesitas hoy?">
-        <button type="button" class="opt" role="radio" aria-checked="false" data-key="consulta"><svg class="ic" aria-hidden="true"><use href="#i-consulta"/></svg><span>Una revisión general</span></button>
-        <button type="button" class="opt" role="radio" aria-checked="false" data-key="laboral"><svg class="ic" aria-hidden="true"><use href="#i-empresa"/></svg><span>Salud para mi empresa</span></button>
-        <button type="button" class="opt" role="radio" aria-checked="false" data-key="laboratorio"><svg class="ic" aria-hidden="true"><use href="#i-lab"/></svg><span>Análisis clínicos</span></button>
-        <button type="button" class="opt" role="radio" aria-checked="false" data-key="ultrasonido"><svg class="ic" aria-hidden="true"><use href="#i-eco"/></svg><span>Un ultrasonido</span></button>
-        <button type="button" class="opt" role="radio" aria-checked="false" data-key="odonto"><svg class="ic" aria-hidden="true"><use href="#i-diente"/></svg><span>Mi sonrisa</span></button>
-        <button type="button" class="opt" role="radio" aria-checked="false" data-key="estetica"><svg class="ic" aria-hidden="true"><use href="#i-estetica"/></svg><span>Mi piel y mi imagen</span></button>
-        <button type="button" class="opt" role="radio" aria-checked="false" data-key="heridas"><svg class="ic" aria-hidden="true"><use href="#i-heridas"/></svg><span>Una herida o curación</span></button>
-        <button type="button" class="opt" role="radio" aria-checked="false" data-key="farmacia"><svg class="ic" aria-hidden="true"><use href="#i-farmacia"/></svg><span>Medicamentos</span></button>
-      </div>
-    </div>
-    <aside class="or__right rv" style="--d:120ms" aria-label="Recomendación">
-      <div class="orcard" id="orCard" aria-live="polite">
-        <span class="orcard__ring orcard__ring--1"></span><span class="orcard__ring orcard__ring--2"></span><span class="orcard__ring orcard__ring--3"></span>
-        <div class="orcard__idle" id="orIdle">
-          <svg class="ic orcard__idleic" aria-hidden="true"><use href="#i-heartline"/></svg>
-          <p>Elige una opción y te mostramos tu mejor punto de partida</p>
-        </div>
-        <div class="orcard__res" id="orRes" hidden></div>
-      </div>
-    </aside>
-  </div>
-</section>
-
-<!-- ===== S5 · IMAGEN QUE SE ABRE (pin) ===== -->
-<section class="exp" id="experiencia" data-pin aria-labelledby="exp-t">
-  <div class="exp__stage" id="expStage">
-    <h2 class="exp__title" id="exp-t">Aquí empieza<br>una mejor versión<br>de tu salud.</h2>
-    <div class="exp__frame" id="expFrame">
-      <img class="exp__img" id="expImg" src="https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=1400&q=75" alt="Médica conversando con una paciente en consulta" loading="lazy" decoding="async" style="object-position:center 35%" onerror="this.style.display='none'">
-      <span class="exp__tint"></span>
-      <svg class="exp__ecg" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path id="expEcg" vector-effect="non-scaling-stroke" pathLength="100" d="M0 100h90h30l10-12 10 12h14l8 14 14-80 16 86 8-20h24l12-18 12 18h170h30l10-12 10 12h14l8 14 14-80 16 86 8-20h24l12-18 12 18h170h30l10-12 10 12h14l8 14 14-80 16 86 8-20h24l12-18 12 18h170h30l10-12 10 12h14l8 14 14-80 16 86 8-20h24l12-18 12 18h170h38" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </div>
-    <div class="exp__panel glass-d" id="expPanel">
-      <ul class="exp__facts">
-        <li><svg class="ic" aria-hidden="true"><use href="#i-heartline"/></svg><span>Trato cercano</span></li>
-        <li><svg class="ic" aria-hidden="true"><use href="#i-grid"/></svg><span>Todo en un solo lugar</span></li>
-        <li><svg class="ic" aria-hidden="true"><use href="#i-family"/></svg><span>Para familias y empresas</span></li>
-      </ul>
-      <a class="btn btn--red" href="#contacto" data-wa="Hola, quiero empezar a cuidarme. ¿Me ayudan a agendar en Médica BCS?" data-magnet>Empieza a cuidarte hoy</a>
-    </div>
   </div>
 </section>
 
@@ -791,34 +748,6 @@ setTimeout(function(){c.remove('is-loading')},2400);
   </div>
 </section>
 
-<!-- ===== S8 · TU RUTA (ECG + scroll horizontal) ===== -->
-<section class="ruta" id="ruta" data-pin aria-labelledby="ruta-t">
-  <div class="ruta__stage" id="rutaStage">
-    <span class="ruta__glow ruta__glow--a" aria-hidden="true"></span><span class="ruta__glow ruta__glow--b" aria-hidden="true"></span>
-    <div class="ruta__head wrap">
-      <p class="eyebrow eyebrow--w">Tu ruta</p>
-      <h2 id="ruta-t">Cuatro pasos y ya estás en buenas manos.</h2>
-    </div>
-    <div class="ruta__viewport" id="rutaVp">
-      <div class="ruta__track" id="rutaTrack">
-        <svg class="ruta__ecg" id="rutaSvg" viewBox="0 0 2400 300" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-          <path class="ruta__ghost" vector-effect="non-scaling-stroke" d="M0 150h100h50l16-20 16 20h24l12 24 22-130 26 150 12-44h40l20-30 20 30h120h50l16-20 16 20h24l12 24 22-130 26 150 12-44h40l20-30 20 30h120h50l16-20 16 20h24l12 24 22-130 26 150 12-44h40l20-30 20 30h120h50l16-20 16 20h24l12 24 22-130 26 150 12-44h40l20-30 20 30h120h50l16-20 16 20h24l12 24 22-130 26 150 12-44h40l20-30 20 30h120h50l16-20 16 20h24l12 24 22-130 26 150 12-44h40l20-30 20 30h120h32"/>
-          <path class="ruta__line" id="rutaLine" vector-effect="non-scaling-stroke" pathLength="100" d="M0 150h100h50l16-20 16 20h24l12 24 22-130 26 150 12-44h40l20-30 20 30h120h50l16-20 16 20h24l12 24 22-130 26 150 12-44h40l20-30 20 30h120h50l16-20 16 20h24l12 24 22-130 26 150 12-44h40l20-30 20 30h120h50l16-20 16 20h24l12 24 22-130 26 150 12-44h40l20-30 20 30h120h50l16-20 16 20h24l12 24 22-130 26 150 12-44h40l20-30 20 30h120h50l16-20 16 20h24l12 24 22-130 26 150 12-44h40l20-30 20 30h120h32"/>
-          <circle class="ruta__comet" id="rutaComet" r="7" cx="0" cy="150"/>
-        </svg>
-        <ol class="ruta__list" id="rutaList">
-          <li class="rcard"><span class="rcard__n">01</span><span class="rcard__ic"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg></span><h3>Escríbenos</h3><p>Cuéntanos por WhatsApp qué necesitas. Un mensaje y listo.</p></li>
-          <li class="rcard"><span class="rcard__n">02</span><span class="rcard__ic"><svg class="ic" aria-hidden="true"><use href="#i-pick"/></svg></span><h3>Elige tu servicio</h3><p>Te orientamos con quién empezar y acordamos tu cita.</p></li>
-          <li class="rcard"><span class="rcard__n">03</span><span class="rcard__ic"><svg class="ic" aria-hidden="true"><use href="#i-consulta"/></svg></span><h3>Te atendemos</h3><p>Consulta con trato humano: te escuchamos y te explicamos con claridad.</p></li>
-          <li class="rcard"><span class="rcard__n">04</span><span class="rcard__ic"><svg class="ic" aria-hidden="true"><use href="#i-ok"/></svg></span><h3>Resuelve todo aquí</h3><p>Estudios, ultrasonido o medicamentos con el mismo equipo, sin ir de un lado a otro.</p></li>
-          <li class="rcard rcard--end"><span class="rcard__ic"><svg class="ic" aria-hidden="true"><use href="#i-heartline"/></svg></span><h3>Un mensaje es todo lo que necesitas.</h3><p>Da el primer paso hoy y deja que nosotros nos encarguemos del resto.</p><a class="btn btn--red" href="#contacto" data-wa="Hola, quiero dar el primer paso y agendar en Médica BCS." data-magnet>Dar el primer paso</a></li>
-        </ol>
-      </div>
-      <i class="ruta__vline" aria-hidden="true"><b id="rutaVfill"></b></i>
-    </div>
-  </div>
-</section>
-
 <!-- ===== S10 · PREGUNTAS FRECUENTES ===== -->
 <section class="sec sec--white" id="preguntas" aria-labelledby="faq-t">
   <div class="wrap faq__grid">
@@ -830,10 +759,10 @@ setTimeout(function(){c.remove('is-loading')},2400);
       </div>
     </div>
     <div class="faq__right rv" style="--d:100ms">
-      <details name="faq" open><summary>¿Qué servicios ofrecen?<span class="pm" aria-hidden="true"></span></summary><div class="faq__a"><div><p>Consulta general, farmacia, laboratorio, clínica de heridas, medicina laboral, paquetes empresariales, odontología, medicina estética y ultrasonido: nueve servicios en un mismo lugar.</p></div></div></details>
+      <details name="faq" open><summary>¿Qué servicios ofrecen?<span class="pm" aria-hidden="true"></span></summary><div class="faq__a"><div><p>Consulta general, farmacia, laboratorio, clínica de heridas, medicina laboral, paquetes empresariales, odontología, medicina estética y ultrasonido, además de procedimientos básicos, sondas y soluciones, oído y nariz, anticoncepción, canalización a especialidades y urgencias básicas.</p></div></div></details>
       <details name="faq"><summary>¿Atienden a empresas?<span class="pm" aria-hidden="true"></span></summary><div class="faq__a"><div><p>Sí. En <a class="lnk" href="#empresas">Soluciones empresariales</a> ofrecemos medicina laboral, paquetes empresariales y programas bajo las NOM de la STPS y la SSA. Puedes pedir una consulta o una cotización desde esa sección.</p></div></div></details>
       <details name="faq"><summary>¿Tienen laboratorio y farmacia?<span class="pm" aria-hidden="true"></span></summary><div class="faq__a"><div><p>Sí, ofrecemos ambos, además de ultrasonido, para que resuelvas más en menos visitas.</p></div></div></details>
-      <details name="faq"><summary>¿Qué incluye la medicina estética?<span class="pm" aria-hidden="true"></span></summary><div class="faq__a"><div><p>Retiro de lunares, tratamiento de manchas en la piel y aplicación de ácido hialurónico. Escríbenos para valorar tu caso.</p></div></div></details>
+      <details name="faq"><summary>¿Qué incluye la medicina estética?<span class="pm" aria-hidden="true"></span></summary><div class="faq__a"><div><p>Retiro de lunares y verrugas, rinomodelación con hilos tensores, tratamiento de bolsas en los ojos y aplicación de botox y de ácido hialurónico. Escríbenos para valorar tu caso.</p></div></div></details>
       <details name="faq"><summary>¿Cómo agendo mi consulta?<span class="pm" aria-hidden="true"></span></summary><div class="faq__a"><div><p>Escríbenos por WhatsApp, cuéntanos qué necesitas y te orientamos para agendar.</p></div></div></details>
       <details name="faq"><summary>¿Dónde están y qué horario tienen?<span class="pm" aria-hidden="true"></span></summary><div class="faq__a"><div><p>Estamos en Av. del Maestro #111, C.P. 52600, Santiago Tianguistenco de Galeana, Estado de México. Escríbenos por WhatsApp y te compartimos los horarios al instante.</p></div></div></details>
       <details name="faq"><summary>¿Esta página sustituye una consulta médica?<span class="pm" aria-hidden="true"></span></summary><div class="faq__a"><div><p>No. La información de esta página es orientativa; para valorar tu caso necesitas una consulta.</p></div></div></details>
@@ -855,57 +784,38 @@ setTimeout(function(){c.remove('is-loading')},2400);
       <p class="eyebrow eyebrow--w">Contacto</p>
       <h2 id="ct-t">Tu siguiente consulta empieza con un mensaje.</h2>
       <p class="contact__lead">Cuéntanos qué necesitas. Te respondemos por WhatsApp y te ayudamos a agendar.</p>
-      <ul class="clist">
-        <li data-needs-wa><span class="clist__ic"><svg class="ic-fill" aria-hidden="true"><use href="#i-wa"/></svg></span><span><small>WhatsApp</small><a href="#contacto" data-wa="Hola, quiero información sobre Médica BCS.">+52 55 2300 6607</a></span></li>
-        <li><span class="clist__ic"><svg class="ic" aria-hidden="true"><use href="#i-tel"/></svg></span><span><small>Teléfono</small><a href="tel:+525658512165">56 5851 2165</a></span></li>
-        <li><span class="clist__ic"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg></span><span><small>Correo</small><a href="mailto:direccion_general@medicabcs.net">direccion_general@medicabcs.net</a></span></li>
-        <li><span class="clist__ic"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg></span><span><small>Ubicación</small>Av. del Maestro #111, C.P. 52600, Santiago Tianguistenco de Galeana, Estado de México<a class="clist__map" href="https://www.google.com/maps/search/?api=1&amp;query=Av.+del+Maestro+111%2C+52600+Santiago+Tianguistenco+de+Galeana%2C+Estado+de+M%C3%A9xico" target="_blank" rel="noopener noreferrer">Cómo llegar</a></span></li>
-        <li><span class="clist__ic"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg></span><span><small>Horarios</small>Te los compartimos por WhatsApp</span></li>
-        <li><span class="clist__ic"><svg class="ic" aria-hidden="true"><use href="#i-family"/></svg></span><span><small>Para quién</small>Atención para ti, tu familia y tu empresa</span></li>
-      </ul>
+      <a class="btn btn--red contact__cta" href="#contacto" data-wa="Hola, quiero información sobre Médica BCS." data-magnet data-needs-wa><svg class="ic-fill" aria-hidden="true"><use href="#i-wa"/></svg>Escribir por WhatsApp</a>
       <p class="contact__nowa" hidden>Muy pronto tendremos aquí nuestros datos de contacto.</p>
     </div>
 
     <div class="contact__right rv" style="--d:120ms">
-      <form class="form" id="waForm" novalidate>
-        <h3 class="form__t">Escríbenos, sin compromiso</h3>
-        <div class="field">
-          <label for="f-nombre">Nombre <span aria-hidden="true">*</span></label>
-          <input id="f-nombre" name="nombre" type="text" autocomplete="name" required placeholder="¿Cómo te llamas?">
-          <p class="field__err" id="err-nombre" role="alert" hidden>Escribe tu nombre para que sepamos cómo llamarte.</p>
-        </div>
-        <div class="field">
-          <label for="f-quien">¿Para quién?</label>
-          <select id="f-quien" name="quien">
-            <option value="para mí">Para mí</option>
-            <option value="para mi hijo o hija">Para mi hijo o hija</option>
-            <option value="para mi pareja">Para mi pareja</option>
-            <option value="para un familiar">Para un familiar</option>
-            <option value="para mi empresa">Para mi empresa</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="f-serv">Servicio</label>
-          <select id="f-serv" name="servicio">
-            <option value="">Aún no lo sé</option>
-            <option>Consulta general</option>
-            <option>Farmacia</option>
-            <option>Laboratorio</option>
-            <option>Clínica de heridas</option>
-            <option>Medicina laboral</option>
-            <option>Paquetes empresariales</option>
-            <option>Odontología</option>
-            <option>Medicina estética</option>
-            <option>Ultrasonido</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="f-msg">Mensaje <span class="opt-txt">(opcional)</span></label>
-          <textarea id="f-msg" name="mensaje" rows="3" placeholder="Cuéntanos brevemente cómo te podemos ayudar"></textarea>
-        </div>
-        <button class="btn btn--red btn--block form__submit" type="submit" data-magnet><svg class="ic-fill" aria-hidden="true"><use href="#i-wa"/></svg>Enviar mi mensaje por WhatsApp</button>
-        <p class="form__micro">Se abrirá WhatsApp con tu mensaje listo. Sin compromiso.</p>
-      </form>
+      <ul class="clist">
+        <li data-needs-wa><span class="clist__ic"><svg class="ic-fill" aria-hidden="true"><use href="#i-wa"/></svg></span><span><small>WhatsApp</small><a href="#contacto" data-wa="Hola, quiero información sobre Médica BCS.">+52 56 5851 2165</a></span></li>
+        <li><span class="clist__ic"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg></span><span><small>Correo · cotizaciones y empresas</small><a href="mailto:administracion_general@medicabcs.net">administracion_<wbr>general@medicabcs.net</a></span></li>
+        <li><span class="clist__ic"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg></span><span><small>Ubicación</small>Av. del Maestro #111, C.P. 52600, Santiago Tianguistenco de Galeana, Estado de México<a class="clist__map" href="https://www.google.com/maps/search/?api=1&amp;query=Av.+del+Maestro+111%2C+52600+Santiago+Tianguistenco+de+Galeana%2C+Estado+de+M%C3%A9xico" target="_blank" rel="noopener noreferrer">Cómo llegar</a></span></li>
+        <li><span class="clist__ic"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg></span><span><small>Horarios</small>Te los compartimos por WhatsApp</span></li>
+        <li><span class="clist__ic"><svg class="ic" aria-hidden="true"><use href="#i-family"/></svg></span><span><small>Para quién</small>Atención para ti, tu familia y tu empresa</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== VIDEO · INSTALACIONES ===== -->
+<section class="vid" id="video" aria-labelledby="vid-t">
+  <div class="wrap vid__grid">
+    <div class="vid__txt rv">
+      <p class="eyebrow">Conócenos</p>
+      <h2 id="vid-t">Conoce nuestras instalaciones</h2>
+      <p>Un recorrido por Médica BCS, en Santiago Tianguistenco.</p>
+      <a class="btn btn--red" href="#contacto" data-wa="Hola, quiero agendar una consulta en Médica BCS." data-magnet>Quiero agendar</a>
+    </div>
+    <div class="vid__media rv" style="--d:120ms">
+      <div class="vid__frame">
+        <video controls playsinline preload="none" poster="assets/video/instalaciones-poster.jpg" aria-label="Video: recorrido por las instalaciones de Médica BCS" width="576" height="1024">
+          <source src="assets/video/instalaciones.mp4" type="video/mp4">
+          Tu navegador no puede reproducir el video. <a class="lnk" href="assets/video/instalaciones.mp4">Descárgalo aquí</a>.
+        </video>
+      </div>
     </div>
   </div>
 </section>
@@ -918,6 +828,10 @@ setTimeout(function(){c.remove('is-loading')},2400);
     <div class="foot__brand">
       <img src="assets/logo.png" alt="Médica BCS — Bienestar, Cuidado y Salud" width="96" height="110" loading="lazy">
       <p>Bienestar, Cuidado y Salud.<br>Toda tu salud en un solo lugar.</p>
+      <div class="foot__social">
+        <a class="foot__soc" href="https://www.facebook.com/share/1KHEwgimzB/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="Facebook de Médica BCS (se abre en una pestaña nueva)"><svg class="ic" aria-hidden="true"><use href="#i-facebook"/></svg>Facebook</a>
+        <a class="foot__soc" href="https://www.instagram.com/medicabcs?knvt=OW5zbnR1M2J3Mzg=" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Médica BCS (se abre en una pestaña nueva)"><svg class="ic" aria-hidden="true"><use href="#i-instagram"/></svg>Instagram</a>
+      </div>
     </div>
     <nav class="foot__col" aria-label="Servicios">
       <h4>Servicios</h4>
@@ -925,13 +839,12 @@ setTimeout(function(){c.remove('is-loading')},2400);
     </nav>
     <nav class="foot__col" aria-label="Navegación del pie">
       <h4>Navegación</h4>
-      <a href="#inicio">Inicio</a><a href="#nosotros">BCS</a><a href="#empresas">Soluciones empresariales</a><a href="#orientador">¿Qué necesitas?</a><a href="#necesidades">Para cada necesidad</a><a href="#ruta">Tu ruta</a><a href="#preguntas">Preguntas</a>
+      <a href="#inicio">Inicio</a><a href="#empresas">Soluciones empresariales</a><a href="#necesidades">Para cada necesidad</a><a href="#preguntas">Preguntas</a><a href="#video">Instalaciones</a>
     </nav>
     <div class="foot__col">
       <h4>Contacto</h4>
-      <a href="#contacto" data-wa="Hola, quiero información sobre Médica BCS." data-needs-wa>WhatsApp +52 55 2300 6607</a>
-      <a href="tel:+525658512165">Tel. 56 5851 2165</a>
-      <a href="mailto:direccion_general@medicabcs.net">direccion_general@medicabcs.net</a>
+      <a href="#contacto" data-wa="Hola, quiero información sobre Médica BCS." data-needs-wa>WhatsApp +52 56 5851 2165</a>
+      <a href="mailto:administracion_general@medicabcs.net">administracion_<wbr>general@medicabcs.net</a>
       <span>Av. del Maestro #111, C.P. 52600, Santiago Tianguistenco de Galeana, Estado de México</span>
       <span>Horarios por WhatsApp</span>
     </div>
@@ -954,7 +867,7 @@ setTimeout(function(){c.remove('is-loading')},2400);
 <dialog class="gal" id="gal" aria-labelledby="gal-t">
   <div class="gal__box">
     <button class="gal__close" type="button" id="galClose" aria-label="Cerrar galería"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
-    <header class="gal__hd"><p class="eyebrow eyebrow--w">Fotos</p><h3 id="gal-t"></h3></header>
+    <header class="gal__hd"><p class="eyebrow eyebrow--w">Fotos</p><h3 id="gal-t"></h3><p class="gal__desc" id="galDesc" hidden></p></header>
     <div class="gal__stage" id="galStage">
       <button class="gal__nav gal__nav--prev" type="button" id="galPrev" aria-label="Foto anterior"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
       <figure class="gal__fig"><img id="galImg" alt="" decoding="async"><figcaption id="galCap"></figcaption></figure>
