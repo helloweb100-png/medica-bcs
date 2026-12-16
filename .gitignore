@@ -11,3 +11,6 @@ Thumbs.db
 # Material original del cliente (conversación y fotos): no se publica
 cambios/
 Imagenes*/
+
+# Fotos originales sueltas que mandó el cliente (ya optimizadas en assets/fotos): no se publican
+whatsapp-image-*

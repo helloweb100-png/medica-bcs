@@ -5,7 +5,7 @@
    ========================================================= */
 
 /* Único lugar donde vive el número de WhatsApp (formato internacional sin +) */
-const WHATSAPP_NUMBER = "525658512165";
+const WHATSAPP_NUMBER = "525523006607";
 /* Correo al que llegan las cotizaciones y las consultas de Soluciones empresariales */
 const EMAIL_EMPRESAS = "administracion_general@medicabcs.net";
 
@@ -528,13 +528,17 @@ const EMAIL_EMPRESAS = "administracion_general@medicabcs.net";
       foto('laboral-orientacion', 'Médica con bata de Médica BCS revisando formatos con un paciente en una mesa de atención', 'Atención médica laboral'),
       foto('laboral-planta', 'Trabajadores con casco y chaleco reflectante conversando con personal de salud frente a una planta industrial', 'Jornada de salud en planta'),
       foto('laboral-rayosx', 'Integrante del equipo con casco y lentes de seguridad junto a una unidad móvil con un letrero de rayos X', 'Estudios de rayos X en planta'),
-      foto('laboral-unidad', 'Unidad móvil verde de Médica BCS con personal médico en la puerta y trabajadores afuera', 'Unidad móvil en planta')] },
+      foto('laboral-unidad', 'Unidad móvil verde de Médica BCS con personal médico en la puerta y trabajadores afuera', 'Unidad móvil en planta'),
+      foto('laboral-ejercicio', 'Trabajadores con casco y overol azul, y una persona sobre un tapete azul, realizando un ejercicio al aire libre en una planta industrial', 'Actividad con trabajadores'),
+      foto('laboral-mesa', 'Mesa de atención bajo una carpa con folletos de Médica BCS, donde el personal de salud atiende a trabajadores', 'Mesa de atención en jornada de salud')] },
     paquetes: { t: 'Paquetes empresariales', cta: 'Ver soluciones empresariales', href: '#empresas', fotos: [
       foto('equipo-feria-salud', 'Equipo de Médica BCS en una feria de salud, frente a la lona de servicios', 'Nuestro equipo en una feria de salud'),
       foto('carpa-ambulancia', 'Carpa y ambulancia de Médica BCS en una jornada de salud en una planta', 'Jornada de salud en planta'),
       foto('paquetes-folleto', 'Mano sosteniendo un folleto de Médica BCS de la temporada invernal 2026-2027', 'Temporada invernal'),
       foto('paquetes-detalle', 'Mano sosteniendo calcetines navideños en una bolsa con etiqueta de Médica BCS', 'Un detalle de Médica BCS'),
-      foto('paquetes-carpa', 'Dos personas con casco sentadas ante una mesa azul bajo una carpa, en un jardín', 'Atención en tu empresa')] },
+      foto('paquetes-carpa', 'Dos personas con casco sentadas ante una mesa azul bajo una carpa, en un jardín', 'Atención en tu empresa'),
+      foto('paquetes-planta', 'Persona con casco, cubrebocas y credencial caminando sobre el pasto en una planta industrial', 'En planta industrial'),
+      foto('paquetes-ehs-day', 'Cuatro integrantes del equipo de Médica BCS con bata, junto a la lona de servicios y un banner del EHS Day 2026', 'Nuestro equipo en el EHS Day 2026')] },
     odonto: { t: 'Odontología', wa: wa1('Odontología'), fotos: [
       foto('stock-odonto-1', 'Consultorio dental', 'Consultorio dental'),
       foto('stock-odonto-2', 'Revisión dental a una paciente', 'Revisión y limpieza'),
@@ -542,7 +546,7 @@ const EMAIL_EMPRESAS = "administracion_general@medicabcs.net";
     estetica: { t: 'Medicina estética', wa: wa1('Medicina estética'),
       d: 'Retiro de lunares y verrugas con técnica de plasma de última generación, en un procedimiento ambulatorio de aproximadamente 1 hora. También rinomodelación con hilos tensores, tratamiento de bolsas en los ojos y aplicación de botox. Escríbenos para valorar tu caso. Las fotos de antes y después son de pacientes de Médica BCS; los resultados pueden variar en cada persona.',
       fotos: [
-      foto('estetica-1', 'Cartel de retiro de lunares y verrugas con técnica de plasma, con fotografías de antes y después', 'Retiro de lunares y verrugas'),
+      foto('estetica-lunares', 'Cartel de retiro de lunares y verrugas con técnica de plasma, con fotografías de antes y después', 'Retiro de lunares y verrugas'),
       foto('estetica-2', 'Cartel «Adiós lunares indeseados» con fotografías de antes y después', 'Antes y después: lunares'),
       foto('estetica-3', 'Fotografías de antes, tratamiento y después de un tratamiento facial', 'Antes y después: tratamiento facial'),
       foto('estetica-4', 'Contorno de ojos antes y después del tratamiento de bolsas en los ojos', 'Antes y después: bolsas en los ojos'),
@@ -567,7 +571,9 @@ const EMAIL_EMPRESAS = "administracion_general@medicabcs.net";
     'e-ferias': { t: 'Ferias de salud y campañas de salud', cta: 'Pedir cotización', href: '#emp-cotizaciones', fotos: [
       foto('carpa-planta', 'Carpa de Médica BCS con banderas y ambulancia en una planta industrial', 'Feria de salud en planta'),
       foto('vacunacion', 'Aplicación de una vacuna a un trabajador con casco durante una campaña de salud', 'Campaña de salud'),
-      foto('equipo-feria-salud', 'Equipo de Médica BCS en una feria de salud, frente a la lona de servicios', 'Nuestro equipo')] }
+      foto('equipo-feria-salud', 'Equipo de Médica BCS en una feria de salud, frente a la lona de servicios', 'Nuestro equipo')] },
+    'e-brigadas': { t: 'Entrenamiento e instalación de brigadas', cta: 'Pedir cotización', href: '#emp-cotizaciones', fotos: [
+      foto('brigadas-rcp', 'Personas con chaleco reflectante practicando reanimación cardiopulmonar (RCP) sobre un maniquí, bajo una carpa', 'Práctica de RCP')] }
   };
 
   const gal = $('#gal');
